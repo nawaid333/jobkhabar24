@@ -1,0 +1,215 @@
+{
+  "date": "2027-01-01",
+  "walkinSource": "https://www.instagram.com/p/Dhp5TvWCjw-/",
+  "newsSource": "https://www.instagram.com/p/Dhp5VBcigcb/",
+  "events": [
+    {
+      "id": "wi-1",
+      "company": "Emrill Services",
+      "title": "Housekeeping Attendant",
+      "category": "Hospitality",
+      "city": "Dubai",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "time": "8–11 AM",
+      "venue": "Emrill Main Village, Al Quoz",
+      "requirements": "Cleaning and hygiene; immediate joiners preferred.",
+      "salary": null
+    },
+    {
+      "id": "wi-2",
+      "company": "United Security Technology",
+      "title": "ELV Engineers, Technicians, Helpers",
+      "category": "Technical",
+      "city": "Abu Dhabi",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "time": "9 AM–12 PM",
+      "venue": "Suite 103, 1st floor, Al Otaiba Tower, Hamdan St",
+      "requirements": "Visit/cancelled visa; at least 1 year in the field.",
+      "salary": null
+    },
+    {
+      "id": "wi-3",
+      "company": "Brothers Gas",
+      "title": "Drivers & Security Guard",
+      "category": "Technical",
+      "city": "Umm Al Quwain",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "time": "9:30 AM–1:30 PM",
+      "venue": "LPG Plant UAQ, Emirates Modern Industrial Area",
+      "requirements": "Drivers need valid UAE driving licence. Guard criteria not stated.",
+      "salary": null
+    },
+    {
+      "id": "wi-4",
+      "company": "ASTRA Engineering",
+      "title": "QA/QC Inspectors & Engineers",
+      "category": "Technical",
+      "city": "Abu Dhabi",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "time": "10 AM–4 PM",
+      "venue": "16th floor, Al Otaiba Tower, Electra St",
+      "requirements": "Experienced civil, mechanical, E&I, coating or piping candidates.",
+      "salary": null
+    },
+    {
+      "id": "wi-5",
+      "company": "Emrill Services",
+      "title": "MEP, HVAC, Electrician, Plumber & Civil",
+      "category": "Technical",
+      "city": "Dubai",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "time": "8–11 AM",
+      "venue": "Emrill Main Village, Al Quoz",
+      "requirements": "Immediate joiners; qualification and experience vary by trade.",
+      "salary": null
+    },
+    {
+      "id": "wi-6",
+      "company": "AWS Distribution",
+      "title": "AC, Electrical, Sales & Telesales",
+      "category": "Sales",
+      "city": "Dubai",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "time": "10 AM–1 PM",
+      "venue": "Bin Shabib Mall, Block 3, floor 2, Al Qusais 1",
+      "requirements": "Includes van sales. Confirm role-specific eligibility.",
+      "salary": null
+    },
+    {
+      "id": "wi-7",
+      "company": "Nesto Hospitality",
+      "title": "Restaurant Jobs",
+      "category": "Hospitality",
+      "city": "Dubai",
+      "start": "2027-01-04",
+      "end": "2027-01-04",
+      "time": "9 AM–12 PM",
+      "venue": "Nesto, Burj Nahar Mall, Al Muteena Street, Deira",
+      "requirements": "Relevant restaurant experience.",
+      "salary": null
+    },
+    {
+      "id": "wi-8",
+      "company": "Al Fajer FM",
+      "title": "AC, Electrician, Plumber & Civil Technician",
+      "category": "Technical",
+      "city": "Dubai",
+      "start": "2027-01-04",
+      "end": "2027-01-06",
+      "time": "9:30 AM–12 PM",
+      "venue": "Al Quoz Industrial Area 3",
+      "requirements": "Confirm job-specific requirements before travel.",
+      "salary": null
+    },
+    {
+      "id": "wi-9",
+      "company": "Arabian Industries",
+      "title": "Senior Engineer",
+      "category": "Technical",
+      "city": "Abu Dhabi",
+      "start": "2027-01-04",
+      "end": "2027-01-05",
+      "time": "10 AM–3 PM",
+      "venue": "21st floor, Shining Tower, Khalidiyah",
+      "requirements": "Mechanical degree; 10–15 years oil & gas proposals/estimation.",
+      "salary": null
+    },
+    {
+      "id": "wi-10",
+      "company": "Berkeley Services",
+      "title": "Hotel Supervisor & Coordinator",
+      "category": "Staff / Admin",
+      "city": "Dubai",
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "time": "10 AM–2 PM",
+      "venue": "Jebel Ali Building, floor 2, Al Quoz 3",
+      "requirements": "Confirm role-specific requirements before travel.",
+      "salary": null
+    },
+    {
+      "id": "wi-11",
+      "company": "NCC Catering",
+      "title": "Admin, Logistics, Site / Project Manager",
+      "category": "Staff / Admin",
+      "city": "Dubai",
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "time": "10 AM–5 PM",
+      "venue": "Grand Excelsior Hotel, Bur Dubai",
+      "requirements": "Registration 9:30 AM–1:30 PM.",
+      "salary": null
+    },
+    {
+      "id": "wi-12",
+      "company": "XBeauty",
+      "title": "Beauty / Retail Hiring",
+      "category": "Sales",
+      "city": "Dubai",
+      "start": "2027-01-08",
+      "end": "2027-01-08",
+      "time": "12–5 PM",
+      "venue": "XBeauty, Silicon Central Mall, Dubai Silicon Oasis",
+      "requirements": "Exact job titles not published.",
+      "salary": null
+    }
+  ],
+  "news": [
+    {
+      "country": "Kuwait",
+      "title": "Digital final-exit process",
+      "status": "Reported effective 1 Jan",
+      "summary": "The bulletin reports an online work-permit cancellation request process for permanent departures. Confirm requirements with PAM.",
+      "source": "Arab Times • 31 Dec"
+    },
+    {
+      "country": "UAE",
+      "title": "Mira renewal service",
+      "status": "Planned for March 2027",
+      "summary": "A digital renewal service is planned for eligible work permits; it is not yet the new active renewal method.",
+      "source": "MoHRE • 10 Dec / Gulf News • 30 Dec"
+    },
+    {
+      "country": "UAE",
+      "title": "Labour amendments",
+      "status": "Announced 17 Dec",
+      "summary": "Reported changes address sham employers, conditional transfers and worker protection. The start date needs official confirmation.",
+      "source": "MoHRE • 17 Dec"
+    },
+    {
+      "country": "Saudi Arabia",
+      "title": "Localisation of selected roles",
+      "status": "From June 2027",
+      "summary": "Certain transport and logistics roles face localisation rates up to 70% depending on occupation, not a blanket ban on foreign workers.",
+      "source": "Saudi Press Agency • 17 Dec"
+    },
+    {
+      "country": "Qatar",
+      "title": "Technical trade licensing",
+      "status": "Reported 27 Dec",
+      "summary": "Designated technical roles are covered by licensing requirements. Confirm whether your specific trade is included.",
+      "source": "Gulf Times • 27 Dec"
+    },
+    {
+      "country": "Oman",
+      "title": "4,450 projected jobs",
+      "status": "Reported 27 Dec",
+      "summary": "Future Fund Oman projects could support around 4,450 employment opportunities. This is a projection, not a vacancy list.",
+      "source": "Times of Oman • 27 Dec"
+    },
+    {
+      "country": "Bahrain",
+      "title": "Temporary second-employer work",
+      "status": "Reported 29 Dec",
+      "summary": "A report revisited temporary assignment rules for eligible foreign workers. Confirm approvals and conditions with LMRA.",
+      "source": "Bahrain Chamber • 27 Sep / 29 Dec report"
+    }
+  ],
+  "vacancies": []
+}
