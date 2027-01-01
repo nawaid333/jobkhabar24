@@ -28,17 +28,18 @@ SOFTWARE.
 
 </style></head>
 <body>
-<header class="top"><div class="shell header"><a class="brand" href="#home">JOB KHABAR <b>24</b><small>THE GULF EMPLOYMENT DESK</small></a><nav aria-label="Main navigation"><a href="#walkins">Walk-ins</a><a href="#news">Newspaper</a><a href="#contribute">Contribute</a></nav><a class="follow" href="https://www.instagram.com/jobkhabar24/" target="_blank" rel="noopener">Instagram ↗</a></div></header>
+<header class="top"><div class="shell header"><a class="brand" href="#home">JOB KHABAR <b>24</b><small>THE GULF EMPLOYMENT DESK</small></a><nav aria-label="Main navigation"><a href="#walkins">Walk-ins</a><a href="#news">Newspaper</a><a href="#vacancies">Latest jobs</a><a href="#contribute">Contribute</a></nav><a class="follow" href="https://www.instagram.com/jobkhabar24/" target="_blank" rel="noopener">Instagram ↗</a></div></header>
 <main class="shell" id="home"><section class="hero"><div><p class="edition" id="edition"></p><h1>Opportunity starts<br>with information.</h1><p class="lead">Find upcoming interviews, discover Gulf employment headlines and prepare for your next move. Free, always.</p><a class="primary" href="#walkins">Explore interviews →</a></div><div class="paper"><div class="paper-head">JOB KHABAR <strong>24</strong></div><div class="paper-rule"></div><p class="edition">EMPLOYMENT NEWS</p><h2>Today in<br>the Gulf</h2><p>Work permits · Labour updates · Career news</p><a href="#news">Read the newspaper →</a></div></section>
 <section class="stats" aria-label="Edition statistics"><div><strong id="eventCount">—</strong><span>Upcoming listings</span></div><div><strong id="cityCount">—</strong><span>UAE cities</span></div><div><strong id="newsCount">—</strong><span>Employment headlines</span></div><div><strong>Free</strong><span>Access for everyone</span></div></section>
 <section id="walkins" class="section"><div class="sectionHead"><div><p class="kicker">JOBS DESK</p><h2>Walk-in interviews</h2></div><label class="toggle"><input id="archive" type="checkbox"> Include past listings</label></div><p class="note">Listings are from the published bulletin. Verify timing, eligibility and pay with the employer before travelling. We are not a recruitment agency.</p>
 <div class="filters"><label>Search<input id="search" type="search" placeholder="HVAC, admin, company…"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>City<select id="city"><option value="">All cities</option></select></label><label>Interview date<input id="date" type="date"></label><button id="clear">Reset</button></div><p class="results" id="results" aria-live="polite"></p><div id="jobs" class="jobgrid"></div></section>
+<section id="vacancies" class="section"><div class="sectionHead"><div><p class="kicker">DIRECT APPLICATIONS</p><h2>Latest job vacancies</h2></div></div><p class="note">Apply only through listed employer sources. Verify eligibility and deadline directly.</p><div id="vacancyList" class="jobgrid"></div></section>
 <section id="news" class="section"><div class="sectionHead"><div><p class="kicker">GULF EMPLOYMENT GAZETTE</p><h2>Newspaper</h2></div><a id="newspaperLink" class="outline" target="_blank" rel="noopener">Original edition ↗</a></div><p class="note">Summary of the dated published edition; check official authorities before making visa or employment decisions.</p><div id="headlines" class="newsgrid"></div></section>
 <section id="contribute" class="contribute"><div><p class="kicker">OPEN SOURCE · COMMUNITY</p><h2>Help someone find their next job.</h2><p>Submit a publicly advertised opportunity with an employer source, closing date and eligibility. No private contact details or recruitment fees.</p></div><a class="primary" href="https://www.instagram.com/jobkhabar24/" target="_blank" rel="noopener">Contact on Instagram ↗</a></section>
 </main><footer class="shell">JOB KHABAR 24 · Independent information initiative <span>Always confirm with the employer.</span></footer><script type="module">
 // Starter edition: reproduced from JOB KHABAR 24's 1 January 2027 published bulletin.
 // No employer URL was retained in this edition; confirm directly before travelling.
-const edition = {
+const fallbackEdition = {
  date:"2027-01-01",
  walkinSource:"https://www.instagram.com/p/Dhp5TvWCjw-/",
  newsSource:"https://www.instagram.com/p/Dhp5VBcigcb/",
@@ -66,6 +67,10 @@ const edition = {
  ["Bahrain","Temporary second-employer work","Reported 29 Dec","A report revisited temporary assignment rules for eligible foreign workers. Confirm approvals and conditions with LMRA.","Bahrain Chamber • 27 Sep / 29 Dec report"]
  ].map(([country,title,status,summary,source])=>({country,title,status,summary,source}))
 };
+function validEdition(value){ return value && /^\d{4}-\d{2}-\d{2}$/.test(value.date) && Array.isArray(value.events) && Array.isArray(value.news) && value.events.every(e=>e && typeof e.title==='string' && typeof e.company==='string' && typeof e.start==='string' && typeof e.end==='string') && value.news.every(n=>n && typeof n.title==='string'); }
+let edition=fallbackEdition; let archivedFallback=false;
+try { const response=await fetch('./edition.json',{cache:'no-store'}); if(!response.ok)throw new Error('Edition unavailable'); const incoming=await response.json(); if(!validEdition(incoming))throw new Error('Invalid edition'); edition=incoming; } catch { archivedFallback=true; }
+function safeUrl(value){try{const url=new URL(value);return url.protocol==='https:'?url.href:null}catch{return null}}
 function matches(event,{query="",category="",city="",date="",includePast=false,today}) {
  return (!query||[event.title,event.company,event.city,event.category,event.requirements].join(" ").toLowerCase().includes(query.trim().toLowerCase()))&&
  (!category||event.category===category||category==="Technical"&&event.company==="AWS Distribution")&&(!city||event.city===city)&&
@@ -77,8 +82,8 @@ const $=id=>document.getElementById(id);
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const today=todayUAE();
 const fmt=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
-$('edition').textContent='EDITION · '+fmt(edition.date).toUpperCase();
-$('newspaperLink').href=edition.newsSource;
+$('edition').textContent='EDITION · '+fmt(edition.date).toUpperCase()+(archivedFallback?' · ARCHIVED FALLBACK':'');
+const newspaperLink=safeUrl(edition.newsSource);if(newspaperLink)$('newspaperLink').href=newspaperLink;else $('newspaperLink').hidden=true;
 const cities=[...new Set(edition.events.map(e=>e.city))];
 const categories=[...new Set(edition.events.map(e=>e.category))];
 for(const [id,values] of [['city',cities],['category',categories]])for(const v of values){const o=node('option','',v);o.value=v;$(id).append(o)}
@@ -96,12 +101,15 @@ function draw(){
   row.append(node('span','tag',j.category),node('span','company',j.end<today?'Expired':j.city));
   card.append(row,node('h3','',j.title),node('p','company',j.company),node('p','schedule',(j.start===j.end?fmt(j.start):fmt(j.start)+' – '+fmt(j.end))+' · '+j.time));
   const dl=node('dl');field(dl,'Venue',j.venue);field(dl,'Requirements',j.requirements);field(dl,'Offered salary',j.salary??'Not disclosed — confirm directly');card.append(dl);
-  const a=node('a','','Published bulletin ↗');a.href=edition.walkinSource;a.target='_blank';a.rel='noopener';card.append(a);$('jobs').append(card);
+  const source=safeUrl(j.sourceUrl)||safeUrl(edition.walkinSource);if(source){const a=node('a','',j.sourceUrl&&safeUrl(j.sourceUrl)?'Employer source ↗':'Published bulletin ↗');a.href=source;a.target='_blank';a.rel='noopener';card.append(a);}$('jobs').append(card);
  }
 }
 for(const id of ['search','category','city','date','archive'])$(id).addEventListener(id==='search'?'input':'change',draw);
 $('clear').addEventListener('click',()=>{for(const id of ['search','category','city','date'])$(id).value='';$('archive').checked=false;draw()});
 for(const n of edition.news){const article=node('article','news');article.append(node('span','tag',n.country),node('h3','',n.title),node('p','company',n.status),node('p','',n.summary),node('small','',n.source));$('headlines').append(article)}
 draw();
+const vacancies=Array.isArray(edition.vacancies)?edition.vacancies:[];
+if(!vacancies.length)$('vacancyList').append(node('p','empty','No verified direct-application vacancies included in this edition. Check upcoming walk-ins above.'));
+for(const v of vacancies){if(!v||typeof v.title!=='string'||!safeUrl(v.applyUrl))continue;const card=node('article','job');card.append(node('span','tag',v.category||'Job vacancy'),node('h3','',v.title),node('p','company',v.company||''),node('p','',v.location||''));const dl=node('dl');field(dl,'Salary',v.salary||'Not disclosed');field(dl,'Requirements',v.requirements||'See employer listing');field(dl,'Deadline',v.deadline||'Not disclosed');card.append(dl);const a=node('a','','Apply on employer site ↗');a.href=safeUrl(v.applyUrl);a.target='_blank';a.rel='noopener';card.append(a);$('vacancyList').append(card);}
 
 </script></body></html>
